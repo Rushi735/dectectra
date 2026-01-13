@@ -1,0 +1,132 @@
+<!DOCTYPE html>
+<html lang="en" class="dark">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=0, viewport-fit=cover" />
+    <meta name="color-scheme" content="dark">
+    
+    <!-- PWA Manifest -->
+    <link rel="manifest" href="manifest.json" />
+
+    <!-- Mobile App Capability Tags -->
+    <meta name="apple-mobile-web-app-capable" content="yes">
+    <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+    <meta name="mobile-web-app-capable" content="yes">
+    <meta name="theme-color" content="#121826">
+    <meta name="apple-mobile-web-app-title" content="Detectra">
+    
+    <title>Detectra - Verify Before You Trust</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <script>
+      tailwind.config = {
+        darkMode: 'class',
+        theme: {
+          extend: {
+            fontFamily: {
+              sans: ['Inter', 'sans-serif'],
+            },
+            colors: {
+              // Brand: Deep Trust Navy
+              trust: {
+                50: '#F0F4F8',
+                100: '#D9E2EC',
+                200: '#BCCCDC',
+                300: '#9FB3C8',
+                400: '#4A7AB4', // Readable Accent (Lighter Navy)
+                500: '#305A9D', // Brand Accent
+                600: '#1A3A6B', // ★ CORE BRAND (Deep Trust Navy)
+                700: '#163057',
+                800: '#0F2B52',
+                900: '#0A1E3C', // Deepest Navy
+              },
+              // Verified: Muted Teal (Dark Mode Variant)
+              safe: '#2BA6A4', 
+              
+              // Review: Burnt Bronze (Dark Mode Variant)
+              warning: '#B48A47',
+              
+              // Risk: Deep Plum (Dark Mode Variant)
+              danger: '#9037A7',
+              
+              // Surface colors (Calm Blue-Gray Neutrals)
+              navy: {
+                950: '#121826', // Main Background (Surface Primary)
+                900: '#1A202C', // Card Background (Surface Secondary)
+                800: '#2D3748', // Lighter Card (Surface Tertiary)
+              }
+            },
+            animation: {
+              'pulse-slow': 'pulse 4s cubic-bezier(0.4, 0, 0.6, 1) infinite',
+              'gradient-y': 'gradient-y 15s ease infinite',
+            },
+            keyframes: {
+              'gradient-y': {
+                '0%, 100%': {
+                  'background-size': '400% 400%',
+                  'background-position': 'center top'
+                },
+                '50%': {
+                  'background-size': '200% 200%',
+                  'background-position': 'center center'
+                }
+              }
+            }
+          }
+        }
+      }
+    </script>
+    <style>
+      body {
+        background-color: #121826; /* Deep Trust Navy Base */
+        color: #EDF2F7; /* Cool White Text */
+        -webkit-tap-highlight-color: transparent;
+        overscroll-behavior-y: none; /* Prevent pull-to-refresh on mobile */
+      }
+      .glass {
+        background: rgba(26, 32, 44, 0.6);
+        backdrop-filter: blur(12px);
+        -webkit-backdrop-filter: blur(12px);
+        border-top: 1px solid rgba(43, 166, 164, 0.1); /* Muted Teal tint */
+      }
+      .glass-card {
+        background: linear-gradient(145deg, rgba(26, 32, 44, 0.6) 0%, rgba(18, 24, 38, 0.8) 100%);
+        backdrop-filter: blur(16px);
+        border: 1px solid rgba(43, 166, 164, 0.1); /* Muted Teal Border */
+        box-shadow: 0 4px 30px rgba(0, 0, 0, 0.2);
+      }
+      /* Custom Scrollbar */
+      ::-webkit-scrollbar {
+        width: 4px;
+      }
+      ::-webkit-scrollbar-track {
+        background: transparent;
+      }
+      ::-webkit-scrollbar-thumb {
+        background: rgba(48, 90, 157, 0.4);
+        border-radius: 3px;
+      }
+      
+      /* Range Slider Customization */
+      input[type=range] {
+        accent-color: #1A3A6B; /* Deep Trust Navy */
+      }
+    </style>
+  <script type="importmap">
+{
+  "imports": {
+    "react-dom/": "https://esm.sh/react-dom@^19.2.3/",
+    "react/": "https://esm.sh/react@^19.2.3/",
+    "react": "https://esm.sh/react@^19.2.3",
+    "@google/genai": "https://esm.sh/@google/genai@^1.35.0",
+    "lucide-react": "https://esm.sh/lucide-react@^0.562.0"
+  }
+}
+</script>
+<link rel="stylesheet" href="/index.css">
+</head>
+  <body>
+    <div id="root"></div>
+  <script type="module" src="/index.tsx"></script>
+</body>
+</html>

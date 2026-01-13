@@ -1,0 +1,8 @@
+{
+  "name": "Detectra",
+  "description": "Production-grade AI verification tool. Detects phishing, deepfakes, and impersonation using Gemini. Features human-in-the-loop verification.",
+  "requestFramePermissions": [
+    "camera",
+    "microphone"
+  ]
+}
